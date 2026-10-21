@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ScrollStory from './ScrollStory';
+import Prototype from './Prototype';
+import type { Step } from './ScrollStory';
+import type { Screen } from './Prototype';
+import { work } from '../work';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  c: {
+    eyebrow: string; title: string; intro: string; facts: { label: string; value: string }[];
+    storyTitle: string; steps: Step[]; demoTitle: string; demoText: string;
+    archTitle: string; arch: { layer: string; detail: string }[]; playStore: string; back: string;
+  };
+  playStore: string;
+  screens: Screen[];
+  device?: 'phone' | 'tablet';
+}
+
+const { lang, slug, c, playStore, screens, device } = Astro.props;
+const tags = work.find((w) => w.slug === slug)!.tags;
+const home = lang === 'en' ? '/' : '/id/';
+---
+
+<Layout lang={lang} title={`${c.title} · Ilham Febrian`} description={c.intro}>
+  <section class="mx-auto max-w-5xl px-4 pb-16 pt-24 text-center">
+    <p class="text-sm font-semibold text-accent">{c.eyebrow}</p>
+    <h1 class="mt-3 text-5xl font-serif sm:text-7xl">{c.title}</h1>
+    <p class="mx-auto mt-6 max-w-2xl text-xl leading-relaxed text-muted">{c.intro}</p>
+    <dl class="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-4 text-sm">
+      {c.facts.map((f) => (
+        <div>
+          <dt class="text-muted">{f.label}</dt>
+          <dd class="mt-1 font-semibold">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <ul class="mt-8 flex flex-wrap justify-center gap-2">
+      {tags.map((tag) => <li class="rounded-full border border-line px-3 py-1 text-xs text-muted">{tag}</li>)}
+    </ul>
+    <a href={playStore} target="_blank" rel="noopener" class="mt-10 inline-block rounded-full bg-ink px-6 py-3 font-medium text-bg hover:opacity-90">
+      {c.playStore}
+    </a>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4">
+    <h2 class="text-sm font-semibold uppercase tracking-wider text-muted">{c.storyTitle}</h2>
+    <ScrollStory client:visible steps={c.steps} device={device} />
+  </section>
+
+  <section class="bg-surface py-24">
+    <div class="mx-auto max-w-5xl px-4">
+      <h2 class="text-4xl font-serif sm:text-5xl">{c.demoTitle}</h2>
+      <p class="mt-4 max-w-2xl text-lg text-muted">{c.demoText}</p>
+      <div class="mt-12">
+        <Prototype client:visible lang={lang} screens={screens} device={device} />
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 py-24">
+    <h2 class="text-4xl font-serif sm:text-5xl">{c.archTitle}</h2>
+    <dl class="mt-10">
+      {c.arch.map((a) => (
+        <div class="grid gap-2 border-t border-line py-5 sm:grid-cols-[140px_1fr]">
+          <dt class="font-semibold">{a.layer}</dt>
+          <dd class="text-muted">{a.detail}</dd>
+        </div>
+      ))}
+    </dl>
+    <a href={`${home}#work`} class="mt-12 inline-block font-medium text-accent hover:underline">‹ {c.back}</a>
+  </section>
+</Layout>

@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+}
+
+const { lang } = Astro.props;
+const s = t[lang];
+const title = Astro.props.title ?? s.meta.title;
+const description = Astro.props.description ?? s.meta.description;
+const home = lang === 'en' ? '/' : '/id/';
+const path = Astro.url.pathname;
+const altPath = lang === 'en' ? `/id${path}` : path.replace(/^\/id/, '') || '/';
+const altLang: Lang = lang === 'en' ? 'id' : 'en';
+const canonical = new URL(path, Astro.site);
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={altLang} href={new URL(altPath, Astro.site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <header class="sticky top-0 z-50 border-b border-line/60 bg-bg/80 backdrop-blur-xl">
+      <nav class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 text-sm">
+        <a href={home} aria-label="Ilham Febrian" class="grid size-9 place-items-center rounded-full border border-accent font-serif italic text-accent">IF</a>
+        <div class="flex items-center gap-5 text-muted">
+          <a href={`${home}#work`} class="hidden hover:text-ink sm:inline">{s.nav.work}</a>
+          <a href={`${home}#about`} class="hidden hover:text-ink sm:inline">{s.nav.about}</a>
+          <a href={`${home}#contact`} class="hidden hover:text-ink sm:inline">{s.nav.contact}</a>
+          <a href={altPath} hreflang={altLang} class="rounded-full border border-line px-3 py-1 hover:text-ink">
+            {s.switchLang}
+          </a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="border-t border-line/60 py-8 text-center text-xs text-muted">
+      {s.footer.replace('{year}', String(new Date().getFullYear()))}
+    </footer>
+  </body>
+</html>

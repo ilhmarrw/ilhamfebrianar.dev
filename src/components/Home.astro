@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Squiggle from './Squiggle.astro';
+import { t, contact, stack, type Lang } from '../i18n';
+import { work, alsoWorkedOn } from '../work';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = t[lang];
+const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(s.contact.waMessage)}`;
+---
+
+<Layout lang={lang}>
+  <section class="mx-auto flex min-h-[85svh] max-w-5xl flex-col items-center justify-center px-4 text-center">
+    <p class="text-sm font-medium uppercase tracking-[0.2em] text-muted">{s.hero.role}</p>
+    <h1 class="mt-6 font-serif text-6xl leading-[1.05] sm:text-8xl">
+      <em>{s.hero.hello}</em>, {s.hero.iam}
+      <span class="relative inline-block">
+        Ilham!
+        <svg class="pointer-events-none absolute -inset-x-4 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+2rem)] text-accent" viewBox="0 0 200 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M12 58C8 28 60 8 112 10c52 2 82 22 80 44-2 26-52 40-104 38C40 90 6 78 10 52 13 34 44 20 70 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        </svg>
+      </span>
+    </h1>
+    <p class="mt-8 max-w-md text-lg text-muted text-balance">{s.hero.tagline}</p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-8">
+      <a href="#work" class="rounded-full bg-accent px-6 py-3 font-medium text-bg hover:opacity-90">{s.hero.cta}</a>
+      <a href="#contact" class="font-serif italic text-accent underline decoration-1 underline-offset-8 hover:decoration-2">{s.hero.secondary}</a>
+    </div>
+  </section>
+
+  <section id="work" class="mx-auto max-w-5xl scroll-mt-16 px-4 py-24">
+    <div class="text-center">
+      <h2 class="font-serif text-5xl text-accent sm:text-6xl">{s.work.title}</h2>
+      <p class="mt-3 text-muted">{s.work.sub}</p>
+      <Squiggle />
+    </div>
+    <div class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-3">
+      {work.map((p) => (
+        <a href={`${lang === 'en' ? '' : '/id'}/work/${p.slug}`} class="group block">
+          <div class="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-surface bg-[radial-gradient(circle_at_50%_45%,color-mix(in_oklab,var(--color-accent)_14%,transparent),transparent_65%)] ring-1 ring-line/60">
+            <div class={`bg-neutral-900 shadow-2xl ring-1 ring-white/10 transition-transform duration-500 group-hover:-translate-y-2 ${
+              p.device === 'tablet' ? 'w-[88%] rounded-[18px] p-2' : 'h-[84%] rounded-[28px] p-1.5'
+            }`}>
+              <img
+                src={p.cover}
+                alt=""
+                loading="lazy"
+                class={`object-cover object-top ${p.device === 'tablet' ? 'aspect-[16/10] w-full rounded-[10px]' : 'aspect-[9/20] h-full rounded-[22px]'}`}
+              />
+            </div>
+          </div>
+          <p class="mt-4 font-serif text-xl">
+            <em>{p.name}</em> <span class="text-base text-muted">· {p.platform}</span>
+          </p>
+          <p class="mt-1 text-sm text-muted">{p.summary[lang]}</p>
+        </a>
+      ))}
+    </div>
+    <p class="mt-14 text-center text-sm text-muted">
+      <span class="font-serif italic text-ink">{s.work.also}:</span> {alsoWorkedOn[lang].join(' · ')}
+    </p>
+  </section>
+
+  <section id="about" class="mx-auto max-w-3xl scroll-mt-16 px-4 py-24">
+    <div class="text-center">
+      <h2 class="font-serif text-5xl text-accent sm:text-6xl">{s.about.title}</h2>
+      <Squiggle />
+    </div>
+    <div class="mt-10 space-y-4 text-xl leading-relaxed">
+      {s.about.bio.map((line) => <p>{line}</p>)}
+    </div>
+    <p class="mt-8 inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm font-medium">
+      <span class="size-2 rounded-full bg-accent"></span>{s.about.badge}
+    </p>
+
+    <h3 class="mt-16 text-sm font-semibold uppercase tracking-wider text-muted">{s.about.experience}</h3>
+    {s.about.jobs.map((j) => (
+      <div class="mt-4 border-t border-line pt-4">
+        <div class="flex flex-wrap justify-between gap-2">
+          <p class="font-semibold">{j.role} · {j.org}</p>
+          <p class="text-muted">{j.period}</p>
+        </div>
+        <p class="mt-2 text-muted">{j.note}</p>
+      </div>
+    ))}
+
+    <h3 class="mt-12 text-sm font-semibold uppercase tracking-wider text-muted">{s.about.education}</h3>
+    {s.about.schools.map((e) => (
+      <div class="mt-4 border-t border-line pt-4">
+        <div class="flex flex-wrap justify-between gap-2">
+          <p class="font-semibold">{e.degree}</p>
+          <p class="text-muted">{e.period}</p>
+        </div>
+        <p class="mt-1 text-muted">{e.org}</p>
+      </div>
+    ))}
+
+    <h3 class="mt-12 text-sm font-semibold uppercase tracking-wider text-muted">{s.about.stack}</h3>
+    <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-line pt-4">
+      <dt class="font-semibold">{s.about.daily}</dt>
+      <dd class="text-muted">{stack.daily.join(', ')}</dd>
+      <dt class="font-semibold">{s.about.comfortable}</dt>
+      <dd class="text-muted">{stack.comfortable.join(', ')}</dd>
+    </dl>
+  </section>
+
+  <section id="contact" class="scroll-mt-16 border-t border-line/60 py-28 text-center">
+    <div class="mx-auto max-w-3xl px-4">
+      <h2 class="font-serif text-5xl sm:text-7xl"><em>{s.contact.title}</em></h2>
+      <p class="mt-6 text-lg text-muted">{s.contact.text}</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <a href={`mailto:${contact.email}`} class="rounded-full bg-accent px-6 py-3 font-medium text-bg hover:opacity-90">{s.contact.email}</a>
+        <a href={contact.linkedin} target="_blank" rel="noopener" class="rounded-full border border-line px-6 py-3 font-medium hover:border-accent hover:text-accent">{s.contact.linkedin}</a>
+        <a href={wa} target="_blank" rel="noopener" class="rounded-full border border-line px-6 py-3 font-medium hover:border-accent hover:text-accent">{s.contact.whatsapp}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
