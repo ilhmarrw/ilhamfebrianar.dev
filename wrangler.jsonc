@@ -1,0 +1,9 @@
+// Static site only: serve the Astro build output, no Worker script and no SSR adapter.
+{
+  "name": "ilhamfebrianar",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
