@@ -11,7 +11,7 @@ export const t = {
   en: {
     meta: {
       title: 'Ilham Febrian Arwansyah, Software Engineer',
-      description: 'Software engineer building production POS and business apps across mobile, web and backend.',
+      description: 'Software engineer shipping production apps across mobile, web and backend.',
     },
     nav: { work: 'Work', about: 'About', contact: 'Contact' },
     hero: {
@@ -69,7 +69,7 @@ export const t = {
   id: {
     meta: {
       title: 'Ilham Febrian Arwansyah, Software Engineer',
-      description: 'Software engineer yang membangun aplikasi POS dan bisnis produksi di mobile, web, dan backend.',
+      description: 'Software engineer yang membangun aplikasi produksi di mobile, web, dan backend.',
     },
     nav: { work: 'Karya', about: 'Tentang', contact: 'Kontak' },
     hero: {
