@@ -6,7 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://ilhamfebrianar.dev',
+  // Set SITE_URL in Cloudflare Pages once the custom domain is live; no code change needed.
+  site: process.env.SITE_URL || 'https://ilhamfebrianar.pages.dev',
   integrations: [react()],
 
   i18n: {
