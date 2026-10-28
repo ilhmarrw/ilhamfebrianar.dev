@@ -10,12 +10,12 @@ export const contact = {
 export const t = {
   en: {
     meta: {
-      title: 'Ilham Febrian Arwansyah, Software Engineer',
-      description: 'Software engineer shipping production apps across mobile, web and backend.',
+      title: 'Ilham Febrian Arwansyah, Software Developer',
+      description: 'Software developer shipping production apps across mobile, web and backend.',
     },
     nav: { work: 'Work', about: 'About', contact: 'Contact' },
     hero: {
-      role: 'Software Engineer',
+      role: 'Software Developer',
       hello: 'Hello',
       iam: "I'm ",
       tagline: "I don't stop at one platform. I ship the whole product.",
@@ -44,7 +44,7 @@ export const t = {
       comfortable: 'Comfortable',
       jobs: [
         {
-          role: 'Mobile Developer',
+          role: 'Software Developer',
           org: 'Bits Miliartha',
           period: 'Jun 2022 — Present',
           note: 'Shipped 5 Android POS & business apps on Play Store and a React Native dashboard.',
@@ -68,12 +68,12 @@ export const t = {
   },
   id: {
     meta: {
-      title: 'Ilham Febrian Arwansyah, Software Engineer',
-      description: 'Software engineer yang membangun aplikasi produksi di mobile, web, dan backend.',
+      title: 'Ilham Febrian Arwansyah, Software Developer',
+      description: 'Software developer yang membangun aplikasi produksi di mobile, web, dan backend.',
     },
     nav: { work: 'Karya', about: 'Tentang', contact: 'Kontak' },
     hero: {
-      role: 'Software Engineer',
+      role: 'Software Developer',
       hello: 'Hello',
       iam: "I'm ",
       tagline: "I don't stop at one platform. I ship the whole product.",
@@ -102,7 +102,7 @@ export const t = {
       comfortable: 'Familiar',
       jobs: [
         {
-          role: 'Mobile Developer',
+          role: 'Software Developer',
           org: 'Bits Miliartha',
           period: 'Jun 2022 — Sekarang',
           note: 'Merilis 5 aplikasi Android POS & bisnis di Play Store dan dashboard React Native.',
