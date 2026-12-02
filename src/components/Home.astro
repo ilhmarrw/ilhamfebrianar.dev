@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Squiggle from './Squiggle.astro';
 import { t, contact, stack, type Lang } from '../i18n';
-import { work, alsoWorkedOn } from '../work';
+import { work } from '../work';
 
 interface Props {
   lang: Lang;
@@ -61,7 +61,7 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(s.contac
       ))}
     </div>
     <p class="mt-14 text-center text-sm text-muted">
-      <span class="font-serif italic text-ink">{s.work.also}:</span> {alsoWorkedOn[lang].join(' · ')}
+      {s.work.personal} <a href={contact.github} target="_blank" rel="noopener" class="font-serif italic text-accent underline decoration-1 underline-offset-4 hover:decoration-2">GitHub</a>
     </p>
   </section>
 
@@ -115,6 +115,7 @@ const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(s.contac
       <div class="mt-10 flex flex-wrap justify-center gap-4">
         <a href={`mailto:${contact.email}`} class="rounded-full bg-accent px-6 py-3 font-medium text-bg hover:opacity-90">{s.contact.email}</a>
         <a href={contact.linkedin} target="_blank" rel="noopener" class="rounded-full border border-line px-6 py-3 font-medium hover:border-accent hover:text-accent">{s.contact.linkedin}</a>
+        <a href={contact.github} target="_blank" rel="noopener" class="rounded-full border border-line px-6 py-3 font-medium hover:border-accent hover:text-accent">GitHub</a>
         <a href={wa} target="_blank" rel="noopener" class="rounded-full border border-line px-6 py-3 font-medium hover:border-accent hover:text-accent">{s.contact.whatsapp}</a>
       </div>
     </div>

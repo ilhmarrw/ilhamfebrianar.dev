@@ -41,4 +41,3 @@ export const work = [
   },
 ] as const;
 
-export const alsoWorkedOn = { en: ['Free-tier POS', 'Sales order app', 'Stock-take app'], id: ['POS versi gratis', 'Aplikasi sales order', 'Aplikasi stok opname'] };

@@ -4,6 +4,7 @@ export type Lang = 'en' | 'id';
 export const contact = {
   email: 'hello@ilhamfebrianar.dev',
   linkedin: 'https://www.linkedin.com/in/ilhamfebrianar',
+  github: 'https://github.com/ilhmarrw',
   whatsapp: '62881026054906', // international format, no "+" or spaces
 };
 
@@ -18,16 +19,16 @@ export const t = {
       role: 'Software Developer',
       hello: 'Hello',
       iam: "I'm ",
-      tagline: "I don't stop at one platform. I ship the whole product.",
+      tagline: "Mostly Android, but I'll take on whatever comes.",
       cta: 'See my work',
       secondary: 'Get in touch',
     },
     work: {
       title: 'Selected work',
-      sub: 'Products I shipped to production.',
+      sub: "Products I've worked on so far.",
       soon: 'Case study coming soon',
       view: 'View case study',
-      also: 'Also worked on',
+      personal: 'You can find my other projects on',
     },
     about: {
       title: 'About',
@@ -56,7 +57,7 @@ export const t = {
       ],
     },
     contact: {
-      title: "Let's build something.",
+      title: "Whatever it is, let's talk.",
       text: 'Hiring, or have a project in mind? I usually reply within a day.',
       email: 'Email',
       linkedin: 'LinkedIn',
@@ -76,16 +77,16 @@ export const t = {
       role: 'Software Developer',
       hello: 'Hello',
       iam: "I'm ",
-      tagline: "I don't stop at one platform. I ship the whole product.",
+      tagline: "Mostly Android, but I'll take on whatever comes.",
       cta: 'Lihat karya saya',
       secondary: 'Hubungi saya',
     },
     work: {
       title: 'Karya pilihan',
-      sub: 'Produk yang saya rilis ke produksi.',
+      sub: 'Produk yang sudah saya kerjakan sejauh ini.',
       soon: 'Studi kasus segera hadir',
       view: 'Lihat studi kasus',
-      also: 'Juga mengerjakan',
+      personal: 'Anda bisa melihat proyek saya yang lain di',
     },
     about: {
       title: 'Tentang',
@@ -114,7 +115,7 @@ export const t = {
       ],
     },
     contact: {
-      title: 'Ayo bangun sesuatu.',
+      title: "Whatever it is, let's talk.",
       text: 'Sedang merekrut, atau punya proyek? Biasanya saya membalas dalam sehari.',
       email: 'Email',
       linkedin: 'LinkedIn',
